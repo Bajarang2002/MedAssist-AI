@@ -1,130 +1,151 @@
-# Build-a-Complete-Medical-Chatbot-with-LLMs-LangChain-Pinecone-Flask-AWS
+# MedAssist AI – Healthcare AI Assistant
 
-# How to run?
-### STEPS:
+MedAssist AI is a full-stack, AI-powered healthcare assistant built using Flask, LangChain, Google Gemini, Pinecone, and PostgreSQL. It uses Retrieval-Augmented Generation (RAG) to provide medical information based on indexed medical documents, with clinical safety guardrails and personalized consultation history.
 
-Clone the repository
+## Key Features
+
+- **AI Medical Assistant:** RAG-based medical question answering using Google Gemini.
+- **Medical Document Retrieval:** Pinecone vector database with HuggingFace embeddings.
+- **Secure Authentication:** JWT-based login, registration, and password recovery.
+- **Clinical Safety:** Emergency detection and medical response guardrails.
+- **Document Analysis:** Upload PDF, TXT, MD, and CSV files for contextual analysis.
+- **Consultation History:** User-specific conversations and saved medical notes.
+- **PDF Reports:** Export consultation reports and generate doctor handoff summaries.
+- **Health Tools:** BMI, BMR, TDEE, hydration calculator, and blood pressure reference.
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Backend | Python 3.11, Flask |
+| AI / LLM | LangChain, Google Gemini |
+| RAG / Vector Database | Pinecone |
+| Embeddings | HuggingFace |
+| Database | PostgreSQL |
+| Authentication | JWT, Werkzeug |
+| PDF Processing | PyMuPDF, PyPDF |
+| Frontend | HTML, CSS, JavaScript, Jinja2 |
+| Deployment | Docker, Gunicorn, AWS EC2 |
+
+## Project Structure
+
+```text
+MedAssist-AI/
+│
+├── app.py
+├── store_index.py
+├── requirements.txt
+├── Dockerfile
+├── setup.py
+├── .env.example
+│
+├── src/
+│   ├── auth.py
+│   ├── db.py
+│   ├── helper.py
+│   └── prompts.py
+│
+├── templates/
+├── static/
+├── Data/
+└── research/
+```
+
+## Installation & Setup
+
+**1. Clone the repository**
 
 ```bash
-git clone https://github.com/Bajarang2002/Medical-Chatbot.git
+git clone <YOUR_REPOSITORY_URL>
+cd MedAssist-AI
 ```
-### STEP 01- Create a conda environment after opening the repository
+
+**2. Create a virtual environment**
 
 ```bash
-conda create -n medibot python=3.10 -y
+python -m venv venv
 ```
 
+Activate it:
+
+Windows:
 ```bash
-conda activate medibot
+venv\Scripts\activate
 ```
 
+Linux:
+```bash
+source venv/bin/activate
+```
 
-### STEP 02- install the requirements
+**3. Install dependencies**
+
 ```bash
 pip install -r requirements.txt
 ```
 
+**4. Configure environment variables**
 
-### Create a `.env` file in the root directory and add your Pinecone & openai credentials as follows:
+Create a `.env` file:
 
-```ini
-PINECONE_API_KEY = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-OPENAI_API_KEY = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+```env
+GOOGLE_API_KEY=your_google_api_key
+PINECONE_API_KEY=your_pinecone_api_key
+HUGGINGFACEHUB_API_TOKEN=your_huggingface_token
+DATABASE_URL=your_postgresql_connection_url
+JWT_SECRET_KEY=your_secret_key
+GEMINI_MODEL=gemini-3.1-flash-lite
+PINECONE_INDEX_NAME=medical-chatbot
 ```
 
+**5. Prepare the Pinecone index**
+
+Add medical PDF documents to the `Data/` directory and run:
 
 ```bash
-# run the following command to store embeddings to pinecone
 python store_index.py
 ```
 
+**6. Run the application**
+
 ```bash
-# Finally run the following command
 python app.py
 ```
 
-Now,
-```bash
-open up localhost:
+Open your browser:
+
+```text
+http://localhost:5000
 ```
 
+## Docker Deployment
 
-### Techstack Used:
+Build the Docker image:
 
-- Python
-- LangChain
-- Flask
-- GPT
-- Pinecone
+```bash
+docker build -t medassist-ai .
+```
 
+Run the container:
 
+```bash
+docker run -p 8000:8000 --env-file .env medassist-ai
+```
 
-# AWS-CICD-Deployment-with-Github-Actions
+Open:
 
-## 1. Login to AWS console.
+```text
+http://localhost:8000
+```
 
-## 2. Create IAM user for deployment
+## Security & Medical Disclaimer
 
-	#with specific access
+- Keep API keys and database credentials secure. Never commit `.env` files.
+- MedAssist AI provides informational support only and is not a substitute for professional medical diagnosis, treatment, or emergency care.
+- In an emergency, contact your local emergency services immediately.
 
-	1. EC2 access : It is virtual machine
+## Author
 
-	2. ECR: Elastic Container registry to save your docker image in aws
+**Bajarang Dhamanekar**
 
-
-	#Description: About the deployment
-
-	1. Build docker image of the source code
-
-	2. Push your docker image to ECR
-
-	3. Launch Your EC2 
-
-	4. Pull Your image from ECR in EC2
-
-	5. Lauch your docker image in EC2
-
-	#Policy:
-
-	1. AmazonEC2ContainerRegistryFullAccess
-
-	2. AmazonEC2FullAccess
-
-	
-## 3. Create ECR repo to store/save docker image
-    - Save the URI: 315865595366.dkr.ecr.us-east-1.amazonaws.com/medicalbot
-
-	
-## 4. Create EC2 machine (Ubuntu) 
-
-## 5. Open EC2 and Install docker in EC2 Machine:
-	
-	
-	#optinal
-
-	sudo apt-get update -y
-
-	sudo apt-get upgrade
-	
-	#required
-
-	curl -fsSL https://get.docker.com -o get-docker.sh
-
-	sudo sh get-docker.sh
-
-	sudo usermod -aG docker ubuntu
-
-	newgrp docker
-	
-# 6. Configure EC2 as self-hosted runner:
-    setting>actions>runner>new self hosted runner> choose os> then run command one by one
-
-
-# 7. Setup github secrets:
-
-   - AWS_ACCESS_KEY_ID
-   - AWS_SECRET_ACCESS_KEY
-   - AWS_DEFAULT_REGION
-   - ECR_REPO
-   - PINECONE_API_KEY
-   - OPENAI_API_KEY
+AI/ML Engineer | Python Developer
