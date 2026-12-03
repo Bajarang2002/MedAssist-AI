@@ -1,0 +1,15 @@
+Flask
+gunicorn
+python-dotenv
+PyJWT
+pypdf
+pymupdf
+langchain
+langchain-core
+langchain-community
+langchain-google-genai
+langchain-pinecone
+langchain-huggingface
+pinecone
+psycopg2-binary
+sentence-transformers

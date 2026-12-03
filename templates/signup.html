@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — MedAssist AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+<div class="auth-shell">
+    <aside class="auth-aside">
+        <a href="/" class="brand-mark">
+            <div class="brand-logo-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+            </div>
+            <div>
+                <span class="brand-title">MedAssist AI</span>
+                <span class="brand-subtitle">Clinical Knowledge Companion</span>
+            </div>
+        </a>
+
+        <div class="auth-aside-content">
+            <h1>Your personalized medical knowledge assistant.</h1>
+            <p>Create an account in seconds to unlock the full clinical dashboard, PDF/lab report explainer, and private saved medical notes.</p>
+            <ul class="auth-feature-list">
+                <li><span class="auth-check">✓</span> Signed JWT session security with automatic refresh</li>
+                <li><span class="auth-check">✓</span> Optional personal health profile for tailored precautions</li>
+                <li><span class="auth-check">✓</span> Exportable consultation summaries for doctor visits</li>
+            </ul>
+        </div>
+
+        <div class="auth-aside-footer">
+            MedAssist AI provides educational health information and does not replace professional medical advice.
+        </div>
+    </aside>
+
+    <main class="auth-main">
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <h2>Create Account</h2>
+                <p>Start using MedAssist AI with private consultation history.</p>
+            </div>
+
+            <div id="signupAlert" class="alert hidden"></div>
+
+            <form id="signupForm">
+                <div class="form-group">
+                    <label class="form-label" for="signupName">Full Name</label>
+                    <input type="text" id="signupName" class="form-control" placeholder="Bajarang Dhamanekar" required autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" class="form-control" placeholder="you@example.com" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="signupPassword">Password</label>
+                    <div class="input-box">
+                        <input type="password" id="signupPassword" class="form-control" placeholder="Min. 8 chars, letters & numbers" required autocomplete="new-password">
+                        <button type="button" class="toggle-pw-btn" data-target="signupPassword">Show</button>
+                    </div>
+                    <div class="pw-strength-wrap">
+                        <div class="pw-strength-bar"><div id="pwStrengthFill" class="pw-strength-fill"></div></div>
+                        <div id="pwStrengthText" class="pw-strength-text">Use at least 8 characters with letters and numbers</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="signupConfirmPassword">Confirm Password</label>
+                    <div class="input-box">
+                        <input type="password" id="signupConfirmPassword" class="form-control" placeholder="Re-enter password" required autocomplete="new-password">
+                        <button type="button" class="toggle-pw-btn" data-target="signupConfirmPassword">Show</button>
+                    </div>
+                </div>
+
+                <div class="form-row-between">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <span>I understand this assistant provides educational health information only.</span>
+                    </label>
+                </div>
+
+                <button type="submit" id="signupSubmitBtn" class="btn btn-primary btn-lg btn-block">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="auth-footer-links">
+                Already have an account? <a href="/login"><strong>Sign In</strong></a>
+            </div>
+        </div>
+
+        <div class="auth-back-home">
+            <a href="/">← Back to MedAssist AI Home</a>
+        </div>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

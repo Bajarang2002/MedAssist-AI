@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — MedAssist AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+<div class="auth-shell">
+    <aside class="auth-aside">
+        <a href="/" class="brand-mark">
+            <div class="brand-logo-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12h14"/>
+                </svg>
+            </div>
+            <div>
+                <span class="brand-title">MedAssist AI</span>
+                <span class="brand-subtitle">Clinical Knowledge Companion</span>
+            </div>
+        </a>
+
+        <div class="auth-aside-content">
+            <h1>Welcome back to your private health workspace.</h1>
+            <p>Sign in with JWT-protected authentication to resume your medical consultations, saved bookmarks, and health tools.</p>
+            <ul class="auth-feature-list">
+                <li><span class="auth-check">✓</span> Grounded answers with medical reference citations</li>
+                <li><span class="auth-check">✓</span> Five specialized modes including Symptom Explorer & Lab Guide</li>
+                <li><span class="auth-check">✓</span> End-to-end user-scoped conversation & health note vault</li>
+            </ul>
+        </div>
+
+        <div class="auth-aside-footer">
+            Educational medical support only. For emergencies, call local emergency services immediately.
+        </div>
+    </aside>
+
+    <main class="auth-main">
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <h2>Sign In</h2>
+                <p>Enter your credentials to access your dashboard.</p>
+            </div>
+
+            <div id="loginAlert" class="alert hidden"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">
+                        <span>Password</span>
+                        <a href="/forgot-password" style="font-weight:500; font-size:12.5px;">Forgot password?</a>
+                    </label>
+                    <div class="input-box">
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+                        <button type="button" class="toggle-pw-btn" data-target="loginPassword">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-lg btn-block" style="margin-top:8px;">
+                    Sign In to Dashboard
+                </button>
+            </form>
+
+            <div class="auth-footer-links">
+                Don't have an account? <a href="/signup"><strong>Create one free</strong></a>
+            </div>
+        </div>
+
+        <div class="auth-back-home">
+            <a href="/">← Back to MedAssist AI Home</a>
+        </div>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>
