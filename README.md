@@ -2,6 +2,10 @@
 
 MedAssist AI is a full-stack, AI-powered healthcare assistant built using Flask, LangChain, Google Gemini, Pinecone, and PostgreSQL. It uses Retrieval-Augmented Generation (RAG) to provide medical information based on indexed medical documents, with clinical safety guardrails and personalized consultation history.
 
+## 🚀 Live Demo
+
+**Deployed Application:** [https://medassist-ai-1-m09p.onrender.com](https://medassist-ai-1-m09p.onrender.com)
+
 ## Key Features
 
 - **AI Medical Assistant:** RAG-based medical question answering using Google Gemini.
@@ -25,7 +29,7 @@ MedAssist AI is a full-stack, AI-powered healthcare assistant built using Flask,
 | Authentication | JWT, Werkzeug |
 | PDF Processing | PyMuPDF, PyPDF |
 | Frontend | HTML, CSS, JavaScript, Jinja2 |
-| Deployment | Docker, Gunicorn, AWS EC2 |
+| Deployment | Docker, Gunicorn, AWS EC2, Render |
 
 ## Project Structure
 
@@ -53,14 +57,14 @@ MedAssist-AI/
 
 ## Installation & Setup
 
-**1. Clone the repository**
+### 1. Clone the repository
 
 ```bash
 git clone <YOUR_REPOSITORY_URL>
 cd MedAssist-AI
 ```
 
-**2. Create a virtual environment**
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
@@ -68,23 +72,23 @@ python -m venv venv
 
 Activate it:
 
-Windows:
+**Windows:**
 ```bash
 venv\Scripts\activate
 ```
 
-Linux:
+**Linux:**
 ```bash
 source venv/bin/activate
 ```
 
-**3. Install dependencies**
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**4. Configure environment variables**
+### 4. Configure environment variables
 
 Create a `.env` file:
 
@@ -98,7 +102,7 @@ GEMINI_MODEL=gemini-3.1-flash-lite
 PINECONE_INDEX_NAME=medical-chatbot
 ```
 
-**5. Prepare the Pinecone index**
+### 5. Prepare the Pinecone index
 
 Add medical PDF documents to the `Data/` directory and run:
 
@@ -106,7 +110,7 @@ Add medical PDF documents to the `Data/` directory and run:
 python store_index.py
 ```
 
-**6. Run the application**
+### 6. Run the application
 
 ```bash
 python app.py
